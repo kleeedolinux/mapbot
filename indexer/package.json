@@ -1,0 +1,7 @@
+{
+  "name": "mapbot-indexer",
+  "private": true,
+  "type": "module",
+  "scripts": { "embed": "node embed.mjs", "build": "node build.mjs" },
+  "dependencies": { "@huggingface/transformers": "latest", "sharp": "latest" }
+}

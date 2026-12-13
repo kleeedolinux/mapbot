@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+.cache/
+scratch/
+logs/
+data/raw/
+data/emb/
+__pycache__/
+*.pyc
+data/build_report.json
+data/pages_state.json
+data/build_report.json
+data/pages_state.json

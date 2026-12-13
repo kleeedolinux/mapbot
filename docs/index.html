@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>mapbot — busca de mapas</title>
+<meta name="description" content="Buscador de mapas coletados de páginas de mapas do Instagram.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f766e'/%3E%3Cpath d='M6 16h20M16 3c5 6 5 20 0 26M16 3c-5 6-5 20 0 26' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header id="top" class="top" hidden>
+  <a href="./" class="logo small" id="homeLink" aria-label="mapbot, página inicial"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="LG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#a3e635"/></linearGradient><clipPath id="LC2"><circle cx="32" cy="27" r="17"/></clipPath></defs><path d="M32 4C19 4 9 14 9 27c0 16 23 33 23 33s23-17 23-33C55 14 45 4 32 4z" fill="url(#LG2)"/><g clip-path="url(#LC2)"><circle cx="32" cy="27" r="17" fill="#0b1f2a"/><path d="M15 21h34M15 33h34M32 10c7 6 7 28 0 34M32 10c-7 6-7 28 0 34" stroke="#2dd4bf" stroke-width="1.3" fill="none" opacity=".55"/></g><rect x="21" y="21" width="22" height="12" rx="6" fill="#0b1f2a" stroke="#5eead4" stroke-width="1.5"/><circle class="eye" cx="27" cy="27" r="2.6" fill="#a3e635"/><circle class="eye" cx="37" cy="27" r="2.6" fill="#a3e635"/><path d="M32 10V6" stroke="#0b1f2a" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="5" r="2" fill="#a3e635"/></svg><span class="wm">map<b>bot</b></span></a>
+  <div class="searchwrap" data-box></div>
+</header>
+<main id="main">
+  <section id="home" class="home">
+    <h1 class="logo big"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="LG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#a3e635"/></linearGradient><clipPath id="LC"><circle cx="32" cy="27" r="17"/></clipPath></defs><path d="M32 4C19 4 9 14 9 27c0 16 23 33 23 33s23-17 23-33C55 14 45 4 32 4z" fill="url(#LG)"/><g clip-path="url(#LC)"><circle cx="32" cy="27" r="17" fill="#0b1f2a"/><path d="M15 21h34M15 33h34M32 10c7 6 7 28 0 34M32 10c-7 6-7 28 0 34" stroke="#2dd4bf" stroke-width="1.3" fill="none" opacity=".55"/></g><rect x="21" y="21" width="22" height="12" rx="6" fill="#0b1f2a" stroke="#5eead4" stroke-width="1.5"/><circle class="eye" cx="27" cy="27" r="2.6" fill="#a3e635"/><circle class="eye" cx="37" cy="27" r="2.6" fill="#a3e635"/><path d="M32 10V6" stroke="#0b1f2a" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="5" r="2" fill="#a3e635"/></svg><span class="wm">map<b>bot</b></span></h1>
+    <p class="tag">Buscador de mapas do Instagram</p>
+    <form id="homeForm" role="search" class="homeform">
+      <div class="searchwrap" data-box></div>
+      <div class="btns">
+        <button type="submit" class="btn">Buscar mapas</button>
+        <button type="button" class="btn" id="randomBtn">Mapa aleatório</button>
+        <a class="btn" href="?lista=ranking" data-lista="ranking">Qualidade</a>
+      </div>
+    </form>
+    <p id="stats" class="stats" aria-live="polite">Carregando…</p>
+    <label class="semtoggle"><input type="checkbox" class="semCb"> Busca semântica (baixa ~175 MB uma vez)</label>
+    <p class="semstatus" aria-live="polite"></p>
+  </section>
+  <section id="results" class="results" hidden>
+    <div class="bar">
+      <p id="count" class="count" aria-live="polite"></p>
+      <p id="dym" class="dym" hidden></p>
+      <div class="chips" role="group" aria-label="Filtros">
+        <button type="button" class="chip" data-f="">Todos</button>
+        <button type="button" class="chip" data-f="bom">Bons</button>
+        <button type="button" class="chip" data-f="ruim">Ruins</button>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" class="chip" data-c="br">Brasil</button>
+        <button type="button" class="chip" data-c="intl">Gringas</button>
+        <label class="pagesel"><span class="sr">Página</span><select id="pageSel"><option value="">Todas as páginas</option></select></label>
+        <a class="chip qlink" href="?lista=ranking" data-lista="ranking">Qualidade</a>
+        <label class="semtoggle inline"><input type="checkbox" class="semCb"> Semântica</label>
+      </div>
+      <p class="semstatus" aria-live="polite"></p>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>Nenhum mapa encontrado. Tente outras palavras ou remova filtros.</p>
+    <div class="more"><button type="button" id="moreBtn" class="btn" hidden>Mostrar mais</button></div>
+  </section>
+  <section id="quality" class="results" hidden>
+    <h2 class="qh">Qualidade dos mapas</h2>
+    <div class="tabs" role="tablist" aria-label="Listas de qualidade">
+      <a role="tab" class="chip" data-lista="bons" href="?lista=bons">Mapas bons</a>
+      <a role="tab" class="chip" data-lista="ruins" href="?lista=ruins">Mapas ruins</a>
+      <a role="tab" class="chip" data-lista="ranking" href="?lista=ranking">Ranking de qualidade</a>
+    </div>
+    <div class="chips" role="group" aria-label="Filtros da lista">
+      <button type="button" class="chip" data-qc="br">Brasil</button>
+      <button type="button" class="chip" data-qc="intl">Gringas</button>
+      <label class="pagesel"><span class="sr">Página</span><select id="qPageSel"><option value="">Todas as páginas</option></select></label>
+      <button type="button" class="chip" id="qSort"></button>
+    </div>
+    <p id="qCount" class="count" aria-live="polite"></p>
+    <div id="qGrid" class="grid"></div>
+    <ol id="qRank" class="rank"></ol>
+    <p id="qEmpty" class="empty" hidden>Nenhum mapa nesta lista.</p>
+    <div class="more"><button type="button" id="qMore" class="btn" hidden>Mostrar mais</button></div>
+    <h3 class="qh">Por página</h3>
+    <div class="tablewrap"><table class="pstats"><thead><tr><th scope="col">Página</th><th scope="col">País</th><th scope="col">Mapas</th><th scope="col">Bons</th><th scope="col">% bons</th></tr></thead><tbody id="pStats"></tbody></table></div>
+  </section>
+  <div id="sentinel"></div>
+</main>
+<dialog id="modal" class="modal" aria-labelledby="mTitle">
+  <div class="mbody">
+    <button type="button" class="mclose" id="mClose" aria-label="Fechar">×</button>
+    <button type="button" class="mnav prev" id="mPrev" aria-label="Anterior">‹</button>
+    <button type="button" class="mnav next" id="mNext" aria-label="Próximo">›</button>
+    <div class="mimg"><img id="mImg" alt=""></div>
+    <div class="minfo">
+      <h2 id="mTitle"></h2>
+      <p class="mmeta" id="mMeta"></p>
+      <p class="mcap" id="mCap"></p>
+      <a id="mLink" class="btn" target="_blank" rel="noopener noreferrer">Ver no Instagram</a>
+      <h3>Mapas parecidos</h3>
+      <div id="mSim" class="msim"></div>
+    </div>
+  </div>
+</dialog>
+<footer class="foot" id="sobre">
+  <details>
+    <summary>Sobre</summary>
+    <p>O <b>mapbot</b> é um buscador de mapas publicados em páginas de mapas do Instagram, brasileiras e gringas.</p>
+    <p>As imagens pertencem aos seus autores; cada resultado leva de volta ao post original no Instagram.</p>
+    <p>A marcação "bom"/"ruim" é uma classificação automática e pode errar.</p>
+    <p>Busca por similaridade com o modelo <span id="modelName">google/embeddinggemma-2</span>; as sugestões são em português, mesmo com legendas majoritariamente em inglês.</p>
+    <p id="genAt"></p>
+  </details>
+</footer>
+</body>
+</html>
