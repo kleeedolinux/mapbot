@@ -16,8 +16,8 @@ const arg = (k, d) => {
   return i > 0 ? process.argv[i + 1] : d;
 };
 const DIM = +arg("dim", 256);
-const MAP_T = +arg("map-threshold", 0.02);
-const PAGE_RATIO = +arg("min-page-ratio", 0.4);
+const MAP_T = +arg("map-threshold", 0.05);
+const PAGE_RATIO = +arg("min-page-ratio", 0.5);
 const SIM_K = 12;
 const QUALITY_BIAS = +arg("quality-bias", 0);
 

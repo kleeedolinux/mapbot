@@ -48,11 +48,15 @@ function lexical(q) {
   });
   return out;
 }
-function cut(scores, rel = 0.6, min = 24) { // só o que for razoavelmente relevante
+function cut(scores, min = 12) { // só o que se destaca do conjunto: acima da média + 1 desvio-padrão
   const idx = [...scores.keys()].sort((a, b) => scores[b] - scores[a]);
   if (!idx.length || scores[idx[0]] <= 0) return [];
-  const top = scores[idx[0]];
-  return idx.filter((i, r) => (r < min ? scores[i] > 0 : scores[i] >= top * rel));
+  let m = 0, v = 0;
+  for (const i of idx) m += scores[i];
+  m /= idx.length;
+  for (const i of idx) v += (scores[i] - m) ** 2;
+  const lim = m + Math.sqrt(v / idx.length);
+  return idx.filter((i, r) => (r < min ? scores[i] > 0 : scores[i] >= lim));
 }
 async function search(q) {
   const t0 = performance.now(), nq = norm(q).trim().replace(/\s+/g, " ");

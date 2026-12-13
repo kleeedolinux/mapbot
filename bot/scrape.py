@@ -31,7 +31,7 @@ POSTS = DATA / "posts.jsonl"
 STATE = DATA / "pages_state.json"
 
 MAP_WORDS = re.compile(r"map|mapa|carto|atlas|geograf|geograph|geo_|geo\.|_geo|\.geo", re.I)
-BR_WORDS = re.compile(r"mapas|mapa_|mapa\.|brasil|geografia|mundo|curios|cartografia|_br$|\.br$|br_", re.I)
+BR_WORDS = re.compile(r"mapas|tem[aá]tico|mapa_|mapa\.|brasil|geografia|mundo|curios|cartografia|_br$|\.br$|br_", re.I)
 MONTHS = {m: i + 1 for i, m in enumerate(
     "January February March April May June July August September October November December".split())}
 ISV_DELAY = 175  # seconds, from insta-stories-viewer.com/robots.txt
